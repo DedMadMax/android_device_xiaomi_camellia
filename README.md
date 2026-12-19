@@ -81,9 +81,8 @@ running device lists exactly what that produces.
 
 ## Credits
 
-This tree targets LineageOS 23.2 and was built against the stock MIUI 14 vendor
-image, but it is not the first camellia work and should not read as though it
-were.
+This device tree is based on LineageOS 23.2 and adapted for crDroid 12 (Android 16).
+It uses proprietary vendor files from stock MIUI 14.
 
 Some of it is carried verbatim from the camellia tree at
 [dm700-devs/device_xiaomi_camellia](https://github.com/dm700-devs/device_xiaomi_camellia):
