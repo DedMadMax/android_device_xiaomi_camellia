@@ -1,5 +1,10 @@
-rw_dir_file(vendor_init, sysfs_leds)
-rw_dir_file(vendor_init, sysfs_ged)
+# Allow traversal of sysfs directories and access to their files.
+# Do not grant directory write permissions: AOSP neverallow forbids them.
+allow vendor_init sysfs_leds:dir r_dir_perms;
+allow vendor_init sysfs_leds:file rw_file_perms;
+
+allow vendor_init sysfs_ged:dir r_dir_perms;
+allow vendor_init sysfs_ged:file rw_file_perms;
 
 # AOSP labels the whole vendor. namespace vendor_default_prop and lets
 # vendor_init write it, which is how stock gets its three MDP image quality
