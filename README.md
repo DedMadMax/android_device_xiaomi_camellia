@@ -44,23 +44,6 @@ IDs.
 
 ## Unofficial crDroid 12
 
-### Status
-
-| | |
-|---|---|
-| Boot, telephony, 5G, mobile data, SMS | works |
-| VoLTE | works |
-| Wi-Fi 2.4/5 GHz, Bluetooth, GPS, FM radio | works |
-| Cameras, main and front | works |
-| Depth and macro sensors | auxiliary, not app-visible, same as stock |
-| Audio, sensors, fingerprint, IR blaster | works |
-| 90 Hz display, touch, auto-brightness | works |
-| LiveDisplay including Outdoor mode | works |
-| NFC (`camellian` / `camellianp` only) | works; hardware absent on other SKUs |
-| Per-app firewall, Data Saver | works |
-| Wi-Fi hotspot including tethered DNS | works |
-| 32-bit apps (`armeabi-v7a`) | works |
-
 ## Related
 
 - Kernel: [android_kernel_xiaomi_camellia](https://github.com/cristidclxvi/android_kernel_xiaomi_camellia) — 4.14.357-openela, branch `lineage-23.2`
@@ -68,74 +51,8 @@ IDs.
 
 The kernel branch started from MiCode's `camellian-t-oss` drop and has since
 been merged up to the OpenELA 4.14.357 stable tag, so the MediaTek and Xiaomi
-history is intact alongside upstream's. To see what was changed for this
-device on top of the merge:
-
-```
-git log --oneline v4.14.357-openela..lineage-23.2
-```
+history is intact alongside upstream's.
 
 The Wi-Fi, Bluetooth, GPS, FM and WMT/FEM modules are built from the sources in
 the modules repository rather than shipped as prebuilt binaries. `lsmod` on a
 running device lists exactly what that produces.
-
-## Credits
-
-This device tree is based on LineageOS 23.2 and adapted for crDroid 12 (Android 16).
-It uses proprietary vendor files from stock MIUI 14.
-
-Some of it is carried verbatim from the camellia tree at
-[dm700-devs/device_xiaomi_camellia](https://github.com/dm700-devs/device_xiaomi_camellia):
-the power HAL extension under `power/`, the vendor SELinux policy under
-`sepolicy/vendor/`, several of the `rootdir/etc/init.*.rc` files, and the
-extract-utils scaffolding. Those files are unmodified, copyright headers
-included.
-
-Thanks to the people who wrote them: rio004, bengris32, Zinadin Zidan,
-SahilSonar, Matsvei Niaverau, Jerry Zhang, Arne Coucheron and Arian.
-
-Anyone can check exactly what is shared and what is not:
-
-```
-git clone https://github.com/dm700-devs/device_xiaomi_camellia /tmp/dm700
-diff -rq . /tmp/dm700 --exclude=.git
-```
-
-The files under `configs/` are extracted from the stock vendor image. They are
-byte-identical in any camellia tree because they all come out of the same MIUI
-image, not because one was copied from another.
-
-### Contributions
-
-These came from other people's forks and pull requests. Each was reviewed before
-it went in, some with changes the commit messages describe, and the commits keep
-their authors.
-
-- [fieldmar](https://github.com/fieldmar): found why VoLTE never registered and
-  fixed it; the Redmi Note 13 5G (`gold`) Wi-Fi and Bluetooth firmware; the
-  Codec2 patch that stops long video sessions from killing the decoder; the
-  Wi-Fi repeater hotspot.
-- [Clément Songis](https://github.com/clement-songis): LineageOS charging control
-  and the fast charge toggle, charging power reporting, zram writeback and the
-  lmkd tuning that goes with it, the A2DP reconnect patch, and NFC verification
-  on `camellian`.
-- [Sushrut1101](https://github.com/Sushrut1101) for dm700-devs, and crDroid, chose
-  and shipped that `gold` firmware set for camellia first.
-- [PawelKowalsky](https://github.com/PawelKowalsky) reviewed both of fieldmar's
-  pull requests on a POCO M3 Pro 5G.
-- [Wmakes](https://github.com/Wmakes): the MTKClient steps in the install guide.
-
-## License
-
-Apache-2.0, see [LICENSE](LICENSE). Two files under `prebuilt/` are not covered
-by it:
-
-- `prebuilt/dtbo.img` is Xiaomi's factory device tree overlay, shipped byte for
-  byte because the published kernel sources do not contain what it is built
-  from.
-- `prebuilt/dtb/camellia.dtb` is GPL-2.0-only, compiled from the kernel device
-  tree sources published in the kernel repository above.
-
-Configuration files taken from the stock vendor image — the audio, media,
-thermal and regional property files under `configs/` — remain the property of
-Xiaomi and MediaTek and are redistributed unmodified.
