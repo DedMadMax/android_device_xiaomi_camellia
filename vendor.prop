@@ -225,7 +225,7 @@ persist.vendor.mtk.volte.enable=1
 persist.vendor.mtk_ct_volte_support=3
 persist.vendor.mtk_dynamic_ims_switch=1
 persist.vendor.mtk_wfc_support=1
-persist.vendor.vilte_support=0
+persist.vendor.vilte_support=1
 persist.vendor.viwifi_support=1
 persist.vendor.volte_support=1
 persist.vendor.vonr_setting_support=1
@@ -271,8 +271,9 @@ ro.vendor.wlan.chrdev=wmt_chrdev_wifi
 ro.vendor.wlan.gen=gen4m
 
 # ZRAM writeback
-# zram writeback tunables omitted on purpose: CONFIG_ZRAM_WRITEBACK is not
-# set, so the idle/writeback sysfs nodes these drive do not exist.
+# CONFIG_ZRAM_WRITEBACK=y is enabled in camellian_gl_defconfig.
+# Backing device is configured in rootdir/etc/fstab.mt6833.
+# Writeback scheduling properties are defined in system.prop.
 
 # ---------------------------------------------------------------------------
 # Hardware capability flags recovered from the stock vendor build.prop
