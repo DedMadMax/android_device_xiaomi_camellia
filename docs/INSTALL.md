@@ -40,8 +40,22 @@ Redmi Note 10 5G / Redmi Note 10T 5G / POCO M3 Pro 5G
 > getprop | grep -E "sku|rsc|hwc|marketname|ro.product.model"
 > ```
 > plus whether NFC, the fingerprint reader, the cameras and mobile data work.
-5. Your bootloader must already be unlocked. Unlocking is Xiaomi's own process
-   via Mi Unlock, including their waiting period, and is out of scope here.
+5. Your bootloader must already be unlocked. Unlocking can be done
+   either via Xiaomi's own Mi Unlock process, including their waiting
+   period, or via [MTKClient](https://github.com/bkerler/mtkclient)
+   without the waiting period.
+
+   > **WARNING:** MTKClient writes directly to the phone's storage. A wrong
+   > command can brick the phone or destroy its IMEI and calibration data. Back
+   > up `nvram`, `nvdata`, `nvcfg`, `persist`, `protect1`, `protect2` and
+   > `seccfg` before you write anything.
+   >
+   > The GUI is the safer way. In "Flash Tools", click "Unlock bootloader". When
+   > it is done, close the program and hold the power button to reboot the phone.
+   >
+   > The unlock button does not erase your data itself, but back it up first.
+   > Installing this ROM formats it anyway.
+
 6. Boot your device with the stock OS at least once and check every
    functionality.
 
@@ -220,16 +234,35 @@ Click the back arrow in the top left of the screen, then **Reboot system now**.
 
 ## Updating later
 
-Reboot to recovery and sideload the newer `.zip`. There is no need to format, and
-no need to reflash `boot`. The update installs to the unused slot and switches to
-it, so your data is preserved.
+There is no need to format, and no need to reflash `boot`. The update installs to
+the unused slot and switches to it, so your data is preserved.
+
+### On the phone
+
+This keeps Google Apps. Tested on 24.0 with MindTheGapps. 23.2 has the same
+option, but nobody has tested it there yet.
+
+1. Download the newer `.zip` on the phone.
+2. Open **Settings** > **System** > **System updates**, tap **Install local
+   update** and pick the `.zip`.
+3. Tap the imported update, then **Install**. When it finishes, tap **Reboot**.
+4. After the restart, open the same screen, tap the imported update and delete it
+   from its menu. It takes 1.1 GB.
+
+Use this only between builds of the same LineageOS version. Going from 23.2 to
+24.0 needs a different MindTheGapps package, so do that from a computer.
+
+### From a computer
+
+Reboot to recovery and sideload the newer `.zip`.
 
 > **IMPORTANT: if you use Google Apps, install MindTheGapps again before you boot
 > into the system.** When the update finishes, recovery offers to reboot to
 > recovery to install add-ons: select **Yes**, then **Apply update** > **Apply
 > from ADB** and sideload MindTheGapps, then **Reboot system now**. An update
 > replaces the whole system, and GApps live in `/product` and `/system_ext`, not
-> in `/data`. They do **not** survive the update.
+> in `/data`. LineageOS does not carry them over in recovery on A/B phones, so
+> they do **not** survive a sideload.
 >
 > If you reboot first and only then notice, you do not need to format. Go back
 > to recovery and sideload the add-on; your data and your Google account are
