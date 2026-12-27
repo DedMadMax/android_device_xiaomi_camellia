@@ -100,36 +100,18 @@ product                              /product                  ext4     ro      
 /dev/block/by-name/expdb             /expdb                    emmc     defaults             defaults
 /dev/block/by-name/seccfg            /seccfg                   emmc     defaults             defaults
 
+
 # ZRAM
 #
-# zramsize is 100% of RAM, not the AOSP default of 50%. That is only affordable
-# because CONFIG_ZRAM_WRITEBACK is now set in camellian_gl_defconfig: cold pages
-# leave RAM for the backing device instead of sitting in zsmalloc forever.
-# Without writeback, 3.5 GiB of zram content would cost about 1.4 GiB of real
-# RAM at the 2.56x lz4 ratio measured here, which would make things worse.
+# Compressed RAM swap only.
 #
-# Writeback does NOT add swap capacity -- a written-back page still holds its
-# slot in the zram device. zramsize is what sets capacity; writeback is what
-# makes a large capacity cheap in RAM. The two only work as a pair.
+# zramsize=100% defines the logical capacity of the ZRAM device.
+# Physical RAM is allocated dynamically as pages are compressed.
 #
-# Against swap_free_low_percentage=10 (see vendor.prop) this leaves 3.17 GiB of
-# swap usable before lmkd starts killing, against 1.41 GiB at the old 50%/20%
-# pair. That is the headroom the 2026-09-03 kill storm needed and did not have:
-# 3.6 GiB of RAM and this app set had left ActivityManager holding exactly one
-# cached process.
+# No backing device is configured.
+# ZRAM pages remain in compressed RAM and are never written back
+# to flash by the ZRAM writeback mechanism.
 #
-# 3G of backing device covers most of the zram device and costs only address
-# space -- the file is fallocated, and /data has tens of gigabytes free. What it
-# costs in practice is flash writes.
-#
-# ZramWriteback (frameworks/base) handles writeback once backing_dev
-# is configured. This device overrides the stock schedule in system.prop:
-#
-#   ro.zram.first_wb_delay_mins=30
-#   ro.zram.periodic_wb_delay_hours=1
-#   zram.force_writeback=true
-#
-# force_writeback removes the device-idle requirement. Memory pressure
-# builds during active use, so scheduled writeback must not depend on
-# the device being idle. See system.prop for measurements and rationale.
-/dev/block/zram0                     none                      swap     defaults             zramsize=100%,zram_backingdev_size=3G
+# The "swap" filesystem type is intentional:
+# it activates /dev/block/zram0 as the system's swap device.
+/dev/block/zram0                     none                      swap     defaults             zramsize=100%
