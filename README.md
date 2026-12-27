@@ -44,6 +44,21 @@ IDs.
 
 ## Unofficial crDroid 12
 
+## Build patches
+
+Some device-specific fixes modify shared LineageOS repositories instead of
+the device tree itself. These changes are maintained as standalone patch
+files in [`patches/`](patches/README.md).
+
+The patches are not applied automatically by `repo sync`. They must be
+applied to their respective target repositories before building the ROM.
+See [patches/README.md](patches/README.md) for the list of patches,
+target repositories, explanations and upstreaming status.
+
+Kernel-specific fixes are maintained as commits in the
+[camellia kernel repository](https://github.com/cristidclxvi/android_kernel_xiaomi_camellia)
+rather than in the patches directory.
+
 ## Related
 
 - Kernel: [android_kernel_xiaomi_camellia](https://github.com/cristidclxvi/android_kernel_xiaomi_camellia) — 4.14.357-openela, branch `lineage-23.2`
