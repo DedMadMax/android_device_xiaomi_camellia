@@ -44,7 +44,7 @@ IDs.
 
 ## Unofficial crDroid 12
 
-## Build patches
+### Build patches
 
 Some device-specific fixes modify shared LineageOS repositories instead of
 the device tree itself. These changes are maintained as standalone patch
