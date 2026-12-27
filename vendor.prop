@@ -270,10 +270,11 @@ ro.vendor.wifi.sap.interface=ap0
 ro.vendor.wlan.chrdev=wmt_chrdev_wifi
 ro.vendor.wlan.gen=gen4m
 
-# ZRAM writeback
-# CONFIG_ZRAM_WRITEBACK=y is enabled in camellian_gl_defconfig.
-# Backing device is configured in rootdir/etc/fstab.mt6833.
-# Writeback scheduling properties are defined in system.prop.
+# ZRAM
+# CONFIG_ZRAM_WRITEBACK=y is available in camellian_gl_defconfig,
+# but flash-backed writeback is intentionally disabled.
+# No backing device is configured in rootdir/etc/fstab.mt6833.
+# Framework writeback scheduling is disabled by config_zramWriteback=false.
 
 # ---------------------------------------------------------------------------
 # Hardware capability flags recovered from the stock vendor build.prop
