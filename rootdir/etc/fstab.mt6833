@@ -120,11 +120,16 @@ product                              /product                  ext4     ro      
 #
 # 3G of backing device covers most of the zram device and costs only address
 # space -- the file is fallocated, and /data has tens of gigabytes free. What it
-# costs in practice is flash writes. ZramWriteback (frameworks/base) drives it
-# on its own once backing_dev is set, and its defaults are deliberately kept:
-# mark idle at 20 min, first writeback at 180 min, then every 24 h and only when
-# the device is idle. On a phone that charges overnight that lands the writeback
-# in the small hours, which is exactly before the morning wake-up that broke.
-# ro.zram.first_wb_delay_mins and ro.zram.periodic_wb_delay_hours tune it if the
-# once-a-day pass turns out not to be enough.
+# costs in practice is flash writes.
+#
+# ZramWriteback (frameworks/base) handles writeback once backing_dev
+# is configured. This device overrides the stock schedule in system.prop:
+#
+#   ro.zram.first_wb_delay_mins=30
+#   ro.zram.periodic_wb_delay_hours=1
+#   zram.force_writeback=true
+#
+# force_writeback removes the device-idle requirement. Memory pressure
+# builds during active use, so scheduled writeback must not depend on
+# the device being idle. See system.prop for measurements and rationale.
 /dev/block/zram0                     none                      swap     defaults             zramsize=100%,zram_backingdev_size=3G
