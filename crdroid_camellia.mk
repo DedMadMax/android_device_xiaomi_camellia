@@ -18,6 +18,7 @@
 # base_vendor.mk, which is why it lives in the product makefile and not in
 # BoardConfig.mk.
 TARGET_SUPPORTS_OMX_SERVICE := false
+TARGET_DISABLE_MATLOG := true
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
